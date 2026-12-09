@@ -1,0 +1,10 @@
+/.git
+/.github
+/.wordpress-org
+/.idea
+.distignore
+.gitattributes
+.gitignore
+AGENTS.md
+CLAUDE.md
+README.md
