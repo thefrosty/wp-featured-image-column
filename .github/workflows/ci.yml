@@ -37,7 +37,9 @@ jobs:
 
       # Check the package as it ships to WordPress.org (.distignore applied), under the .org slug.
       - name: Build
-        run: rsync -a --exclude=/build --exclude-from=.distignore ./ build/featured-image-column/
+        run: |
+          mkdir -p build/featured-image-column
+          rsync -a --exclude=/build --exclude-from=.distignore ./ build/featured-image-column/
 
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1
