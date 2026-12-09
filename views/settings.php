@@ -40,11 +40,11 @@ defined('ABSPATH') || exit;
                                 <?php esc_html_e('Allowed Post Types', 'featured-image-column'); ?>
                             </legend>
                             <?php foreach ($available_post_types as $post_type) : ?>
-                                <?php $field_id = FeatureImageColumn::MENU_SLUG . '-' . $post_type->name; ?>
-                                <label for="<?php echo esc_attr($field_id); ?>">
+                                <?php $featured_image_column_field_id = FeatureImageColumn::MENU_SLUG . '-' . $post_type->name; ?>
+                                <label for="<?php echo esc_attr($featured_image_column_field_id); ?>">
                                     <input
                                         type="checkbox"
-                                        id="<?php echo esc_attr($field_id); ?>"
+                                        id="<?php echo esc_attr($featured_image_column_field_id); ?>"
                                         name="<?php echo esc_attr(FeatureImageColumn::OPTION_NAME); ?>[]"
                                         value="<?php echo esc_attr($post_type->name); ?>"
                                         <?php checked(in_array($post_type->name, $enabled_post_types, true)); ?>
