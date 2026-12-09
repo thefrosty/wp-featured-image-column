@@ -1,11 +1,11 @@
 === Featured Image Column ===
-Contributors: austyfrosty, dh-shredder, martythornley, chrisjean,
+Contributors: austyfrosty, dh-shredder, martythornley, chrisjean
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=XQRHECLPQ46TE
 Tags: featured image, admin, column
 Requires at least: 6.2
-Tested up to: 7.1.0
-Stable tag: trunk
-Requires PHP: 8.0
+Tested up to: 7.2
+Stable tag: 1.4.0
+Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,9 +14,9 @@ Adds a column to any post type edit screen with the featured image if it exists.
 == Description ==
 
 As of version 0.2.2 you can select which post types you'd like to have the image column.
-It simply adds a column before the title (far left) the show's the posts featured image if it's supported and exists.
+It adds a column before the title (far left) that shows each post's featured image, if the post type supports it and one is set.
 
-Want to change the default image? Simply filter you own image by using `featured_image_column_default_image`
+Want to change the default image? Filter your own image by using `featured_image_column_default_image`
 or filter your own CSS by using the `featured_image_column_css` filter hook.
 
 = Example actions/filters =
@@ -25,7 +25,7 @@ or filter your own CSS by using the `featured_image_column_css` filter hook.
 `
 function my_custom_featured_image_size(mixed $size, int $post_id): mixed {
 	if (in_array($post_id, [1, 5, 23], true)) {
-		return [65. 65];
+		return [65, 65];
 	}
 
 	return $size;
@@ -52,16 +52,17 @@ function frosty_featured_image_column_init_func() {
 }
 add_action('featured_image_column_init', 'frosty_featured_image_column_init_func');
 
-function frosty_featured_image_column_remove_post_types($post_types) {
-	foreach($post_types as $key => $post_type) {
-		if ($post_type === 'post-type') // Post type you'd like removed. Ex: 'post' or 'page'
+function frosty_featured_image_column_remove_post_types(array $post_types): array {
+	foreach ($post_types as $key => $post_type) {
+		if ($post_type === 'post-type') { // Post type you'd like removed. Ex: 'post' or 'page'
 			unset($post_types[$key]);
+		}
 	}
 	return $post_types;
 }
 `
 
-For more question please visit [https://austin.passy.co](https://austin.passy.co/wordpress-plugins/featured-image-column/)
+For more questions please visit [https://austin.passy.co](https://austin.passy.co/wordpress-plugins/featured-image-column/)
 
 == Installation ==
 
@@ -75,6 +76,18 @@ Follow the steps below to install the plugin.
 1. Post edit.php screen.
 
 == Changelog ==
+
+= Version 1.4.0 =
+
+* Requires PHP >= 8.2.
+* Fix: the settings page now lists every public post type that supports featured images, so a post type you unchecked can be re-enabled.
+* Fix: unchecking every post type is saved instead of being reset to all post types on the next visit to the settings page.
+* Fix: the image column is kept after a Quick Edit save.
+* Fix: list tables without a `title` column (e.g. WooCommerce products) now get the image column.
+* Fix: a featured image whose attachment was deleted shows the default image instead of an empty cell.
+* Restored: the `featured_image_column_init`, `featured_image_column_post_types` and `featured_image_column_css` hooks documented here, which stopped firing in 1.0.0.
+* Settings are sanitized against the available post types; settings are removed when the plugin is deleted.
+* The stylesheet only loads on enabled post type list tables; the settings page markup is escaped and accessible; a Settings link was added to the Plugins screen.
 
 = Version 1.3.0 (2026/08/14) =
 
@@ -124,14 +137,16 @@ Follow the steps below to install the plugin.
 
 = Version 0.2.2 (12/3/14) =
 
-* Wow. Exactly one year to the dau since the last update!
+* Wow. Exactly one year to the day since the last update!
 * Added settings to turn on/off featured image column per post type.
 * Added pre load hook `featured_image_column_init`.
 * Better custom post type column manager filter.
 
 = Version 0.2.1 (12/3/13) =
 
+* Fixed custom post type support.
+
 == Upgrade Notice ==
 
-= 1.1.1 =
-Required PHP >= 8.0
+= 1.4.0 =
+Requires PHP 8.2 or higher.
