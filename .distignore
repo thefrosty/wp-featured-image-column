@@ -8,3 +8,6 @@
 AGENTS.md
 CLAUDE.md
 README.md
+composer.json
+composer.lock
+/vendor
