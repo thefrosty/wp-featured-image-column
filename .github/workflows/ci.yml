@@ -35,5 +35,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # Check the package as it ships to WordPress.org (.distignore applied), under the .org slug.
+      - name: Build
+        run: rsync -a --exclude=/build --exclude-from=.distignore ./ build/featured-image-column/
+
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: build/featured-image-column
+          slug: featured-image-column
